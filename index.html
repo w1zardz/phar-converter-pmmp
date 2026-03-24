@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>PHAR Converter для PocketMine-MP — Онлайн конвертер PHAR ↔ ZIP</title>
+<meta name="description" content="Бесплатный онлайн конвертер PHAR ↔ ZIP для PocketMine-MP плагинов. Конвертация прямо в браузере — файл не покидает устройство. Поддержка подписей SHA1/SHA256/SHA512 и сжатия.">
+<meta name="keywords" content="phar converter, pocketmine, pocketmine-mp, pmmp, phar to zip, zip to phar, phar конвертер, конвертер плагинов, minecraft bedrock, pocket edition, phar online, phar tool, plugin converter, bedrock server, mcpe plugins">
+<meta name="author" content="w1zardz">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#1a1a2e">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="canonical" href="https://w1zardz.github.io/phar-converter-pmmp/">
+<link rel="manifest" href="manifest.json">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PHAR Converter — PocketMine-MP Plugin Tool">
+<meta property="og:description" content="Convert PHAR ↔ ZIP for PocketMine-MP plugins online. Client-side processing, your files never leave your device.">
+<meta property="og:url" content="https://w1zardz.github.io/phar-converter-pmmp/">
+<meta property="og:site_name" content="PHAR Converter">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PHAR Converter for PocketMine-MP">
+<meta name="twitter:description" content="Convert PHAR ↔ ZIP for PocketMine-MP plugins. 100% client-side, offline-ready.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"PHAR Converter","description":"Online PHAR to ZIP and ZIP to PHAR converter for PocketMine-MP plugins. Client-side processing.","url":"https://w1zardz.github.io/phar-converter-pmmp/","applicationCategory":"DeveloperApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"w1zardz","url":"https://github.com/w1zardz"}}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что такое PHAR файл?","acceptedAnswer":{"@type":"Answer","text":"PHAR (PHP Archive) — формат архива для PHP-приложений. В PocketMine-MP используется для упаковки плагинов в один файл."}},{"@type":"Question","name":"Безопасно ли конвертировать файлы онлайн?","acceptedAnswer":{"@type":"Answer","text":"Да, конвертация выполняется полностью в вашем браузере. Файлы не загружаются на сервер и не покидают ваше устройство."}},{"@type":"Question","name":"Какие форматы поддерживаются?","acceptedAnswer":{"@type":"Answer","text":"Конвертер поддерживает PHAR и ZIP форматы. Можно конвертировать PHAR в ZIP и обратно, а также перепаковывать PHAR с другой подписью или сжатием."}},{"@type":"Question","name":"What signature should I use for PocketMine-MP?","acceptedAnswer":{"@type":"Answer","text":"SHA1 is the default and most widely compatible signature for PocketMine-MP plugins. SHA256 and SHA512 are also supported by modern PocketMine versions."}}]}
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;--text:#e6edf3;--text2:#8b949e;--accent:#39d353;--accent2:#2ea043;--accent-glow:rgba(57,211,83,.15);--radius:12px;--radius-sm:8px;--shadow:0 8px 32px rgba(0,0,0,.3);--transition:all .2s ease}
+html{font-size:16px;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,sans-serif;background:var(--bg);color:var(--text);min-height:100dvh;min-height:100vh;line-height:1.5;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{max-width:640px;margin:0 auto;padding:16px}
+header{text-align:center;padding:32px 16px 8px}
+header h1{font-size:clamp(1.5rem,5vw,2.2rem);font-weight:800;background:linear-gradient(135deg,var(--accent),#58a6ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-.5px}
+header p.subtitle{color:var(--text2);font-size:clamp(.85rem,2.5vw,1rem);margin-top:4px}
+.badge-row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:20px;font-size:.7rem;font-weight:600;border:1px solid var(--border);color:var(--text2);background:var(--surface)}
+.badge.green{border-color:var(--accent2);color:var(--accent)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+.dropzone{border:2px dashed var(--border);border-radius:var(--radius);padding:clamp(32px,8vw,56px) 20px;text-align:center;cursor:pointer;transition:var(--transition);-webkit-tap-highlight-color:transparent;touch-action:manipulation;position:relative;overflow:hidden}
+.dropzone::before{content:'';position:absolute;inset:0;background:var(--accent-glow);opacity:0;transition:opacity .3s}
+.dropzone:hover,.dropzone.dragover{border-color:var(--accent);background:var(--accent-glow)}.dropzone:hover::before,.dropzone.dragover::before{opacity:1}
+.dropzone-icon{font-size:clamp(2.5rem,8vw,3.5rem);display:block;margin-bottom:8px;filter:drop-shadow(0 4px 12px rgba(57,211,83,.3))}
+.dropzone-text{font-size:clamp(.9rem,2.5vw,1.05rem);color:var(--text2)}
+.dropzone-text b{color:var(--accent)}
+.dropzone input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;font-size:0}
+.file-info{display:none;margin-top:16px;padding:12px 16px;background:var(--surface2);border-radius:var(--radius-sm);font-size:.9rem}
+.file-info .name{font-weight:700;color:var(--accent);word-break:break-all}
+.file-info .meta{color:var(--text2);font-size:.8rem;margin-top:2px}
+.options{display:none;margin-top:16px}
+.opt-group{margin-bottom:12px}
+.opt-label{display:flex;align-items:center;justify-content:space-between;font-size:.85rem;color:var(--text2);margin-bottom:6px}
+.opt-label .hint{font-size:.7rem;opacity:.7}
+select{width:100%;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text);font-size:.9rem;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%238b949e' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer;min-height:44px}
+select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.switch-row{display:flex;align-items:center;justify-content:space-between;padding:8px 0}
+.switch-row span{font-size:.9rem}
+.switch{position:relative;width:48px;height:28px;flex-shrink:0}
+.switch input{opacity:0;width:0;height:0}
+.switch .slider{position:absolute;inset:0;background:var(--surface2);border:1px solid var(--border);border-radius:14px;cursor:pointer;transition:var(--transition)}
+.switch .slider::before{content:'';position:absolute;width:22px;height:22px;left:2px;top:2px;background:var(--text2);border-radius:50%;transition:var(--transition)}
+.switch input:checked+.slider{background:var(--accent);border-color:var(--accent)}
+.switch input:checked+.slider::before{transform:translateX(20px);background:#fff}
+.btn{display:block;width:100%;padding:14px;border:none;border-radius:var(--radius-sm);font-size:1rem;font-weight:700;cursor:pointer;transition:var(--transition);-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:48px;margin-top:16px;position:relative;overflow:hidden}
+.btn-primary{background:var(--accent);color:#000}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px);box-shadow:0 4px 16px rgba(57,211,83,.3)}
+.btn-primary:active{transform:translateY(0)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-download{background:linear-gradient(135deg,#1f6feb,#58a6ff);color:#fff;display:none}
+.btn-download:hover{box-shadow:0 4px 16px rgba(88,166,255,.3)}
+.progress-wrap{display:none;margin-top:12px}
+.progress-bar{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+.progress-bar .fill{height:100%;background:linear-gradient(90deg,var(--accent),#58a6ff);border-radius:2px;width:0;transition:width .3s}
+.progress-text{font-size:.75rem;color:var(--text2);margin-top:4px;text-align:center}
+.status{display:none;margin-top:12px;padding:10px 14px;border-radius:var(--radius-sm);font-size:.85rem;text-align:center}
+.status.success{display:block;background:rgba(57,211,83,.1);border:1px solid rgba(57,211,83,.3);color:var(--accent)}
+.status.error{display:block;background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.3);color:#f85149}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.feature{padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);text-align:center}
+.feature-icon{font-size:1.5rem;margin-bottom:4px}
+.feature-text{font-size:.75rem;color:var(--text2);line-height:1.3}
+section.faq{margin:24px 0}
+section.faq h2{font-size:1.2rem;font-weight:700;margin-bottom:12px;color:var(--text)}
+details{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:8px;overflow:hidden}
+summary{padding:12px 16px;cursor:pointer;font-size:.9rem;font-weight:600;-webkit-tap-highlight-color:transparent;touch-action:manipulation;min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'›';margin-right:10px;font-size:1.2rem;color:var(--text2);transition:transform .2s;flex-shrink:0}
+details[open] summary::before{transform:rotate(90deg)}
+details .answer{padding:0 16px 12px;font-size:.85rem;color:var(--text2);line-height:1.6}
+footer{text-align:center;padding:24px 16px 32px;color:var(--text2);font-size:.75rem}
+footer a{color:var(--accent)}
+@media(max-width:480px){.container{padding:12px}.card{padding:16px;margin:12px 0}.features{grid-template-columns:1fr 1fr;gap:6px}.feature{padding:10px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media(prefers-color-scheme:light){:root{--bg:#f6f8fa;--surface:#fff;--surface2:#f0f2f5;--border:#d0d7de;--text:#1f2328;--text2:#636c76;--shadow:0 8px 32px rgba(0,0,0,.08)}}
+.converting .dropzone{pointer-events:none;opacity:.6}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>📦 PHAR Converter</h1>
+<p class="subtitle">Конвертер плагинов для PocketMine-MP</p>
+<div class="badge-row">
+<span class="badge green">100% в браузере</span>
+<span class="badge">Офлайн</span>
+<span class="badge">PHAR ↔ ZIP</span>
+</div>
+</header>
+
+<main>
+<div class="card" id="converter">
+<div class="dropzone" id="dropzone">
+<span class="dropzone-icon">📁</span>
+<div class="dropzone-text">Перетащите <b>.phar</b> или <b>.zip</b> файл<br>или нажмите для выбора</div>
+<input type="file" id="fileInput" accept=".phar,.zip,.tar,.tar.gz,.tgz,.gz">
+</div>
+
+<div class="file-info" id="fileInfo">
+<div class="name" id="fileName"></div>
+<div class="meta" id="fileMeta"></div>
+</div>
+
+<div class="options" id="options">
+<div class="opt-group">
+<div class="opt-label">
+<span>Подпись (Signature)</span>
+<span class="hint" id="sigHint">рекомендуется SHA1</span>
+</div>
+<select id="sigType">
+<option value="2" selected>SHA-1 (по умолчанию для PocketMine)</option>
+<option value="3">SHA-256</option>
+<option value="4">SHA-512</option>
+<option value="1">MD5</option>
+<option value="0">Без подписи</option>
+</select>
+</div>
+
+<div class="switch-row">
+<span>Сжатие файлов (GZ)</span>
+<label class="switch">
+<input type="checkbox" id="compress">
+<span class="slider"></span>
+</label>
+</div>
+
+<div class="opt-group" id="stubGroup" style="display:none">
+<div class="opt-label"><span>Stub (заглушка)</span></div>
+<select id="stubType">
+<option value="default">Стандартный PocketMine</option>
+<option value="custom">Из исходного PHAR</option>
+</select>
+</div>
+
+<button class="btn btn-primary" id="convertBtn" disabled>Конвертировать</button>
+</div>
+
+<div class="progress-wrap" id="progressWrap">
+<div class="progress-bar"><div class="fill" id="progressFill"></div></div>
+<div class="progress-text" id="progressText">Подготовка...</div>
+</div>
+
+<div class="status" id="status"></div>
+<button class="btn btn-download" id="downloadBtn">⬇ Скачать результат</button>
+</div>
+
+<div class="features">
+<div class="feature"><div class="feature-icon">🔒</div><div class="feature-text">Файлы не покидают устройство</div></div>
+<div class="feature"><div class="feature-icon">⚡</div><div class="feature-text">Мгновенная конвертация</div></div>
+<div class="feature"><div class="feature-icon">📱</div><div class="feature-text">Работает на телефоне</div></div>
+<div class="feature"><div class="feature-icon">🌐</div><div class="feature-text">Работает офлайн</div></div>
+</div>
+
+<section class="faq">
+<h2>Часто задаваемые вопросы</h2>
+<details>
+<summary>Что такое PHAR и зачем его конвертировать?</summary>
+<div class="answer">PHAR (PHP Archive) — формат архива для PHP. В PocketMine-MP плагины распространяются как .phar файлы. Конвертация в ZIP позволяет просмотреть и отредактировать исходный код плагина, а обратная конвертация — собрать плагин обратно.</div>
+</details>
+<details>
+<summary>Безопасно ли это? Куда уходят мои файлы?</summary>
+<div class="answer">Полностью безопасно. Конвертация выполняется на 100% в вашем браузере с помощью JavaScript. Файлы никуда не загружаются и не покидают ваше устройство. Работает даже без интернета.</div>
+</details>
+<details>
+<summary>Какую подпись выбрать для PocketMine-MP?</summary>
+<div class="answer">SHA-1 — стандартная подпись, используемая DevTools и большинством плагинов PocketMine-MP. SHA-256 и SHA-512 также поддерживаются в PocketMine-MP 5.x и новее. Рекомендуем SHA-1 для максимальной совместимости.</div>
+</details>
+<details>
+<summary>What formats are supported?</summary>
+<div class="answer">The converter supports PHAR and ZIP formats. Drop a .phar file to extract it as .zip, or drop a .zip file to pack it as .phar. You can also re-pack a .phar with different signature type or compression settings.</div>
+</details>
+<details>
+<summary>Нужно ли включать сжатие?</summary>
+<div class="answer">По умолчанию сжатие выключено — так совместимость максимальная. Включите GZ-сжатие, если хотите уменьшить размер .phar файла. PocketMine-MP поддерживает сжатые PHAR файлы при наличии расширения zlib.</div>
+</details>
+<details>
+<summary>Can I use this on mobile?</summary>
+<div class="answer">Yes! The converter is fully optimized for mobile devices. You can select files from your phone's file manager and download the result directly. It also works as a PWA — add it to your home screen for quick access.</div>
+</details>
+</section>
+
+<section class="faq">
+<h2>О проекте / About</h2>
+<details>
+<summary>Онлайн конвертер PHAR для PocketMine-MP</summary>
+<div class="answer">
+<p>Бесплатный инструмент для разработчиков PocketMine-MP (PMMP) серверов Minecraft Bedrock Edition (Pocket Edition). Позволяет конвертировать плагины между форматами PHAR и ZIP прямо в браузере.</p>
+<p style="margin-top:8px">Поддерживает: PocketMine-MP 5.x, PocketMine-MP 4.x, все версии PHP PHAR формата. Совместим с DevTools, Poggit и другими инструментами экосистемы PocketMine.</p>
+<p style="margin-top:8px"><strong>Open source:</strong> <a href="https://github.com/w1zardz/phar-converter-pmmp">GitHub</a></p>
+</div>
+</details>
+</section>
+</main>
+
+<footer>
+<p>Made with ❤ by <a href="https://github.com/w1zardz" rel="noopener">w1zardz</a> for the PocketMine-MP community</p>
+<p style="margin-top:4px">PocketMine-MP • PMMP • Minecraft Bedrock Edition</p>
+</footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pako@2.1.0/dist/pako.min.js"></script>
+<script>
+'use strict';
+
+/* ===== Constants ===== */
+const SIG_MD5 = 0x0001, SIG_SHA1 = 0x0002, SIG_SHA256 = 0x0003, SIG_SHA512 = 0x0004;
+const SIG_SIZES = {[SIG_MD5]:16,[SIG_SHA1]:20,[SIG_SHA256]:32,[SIG_SHA512]:64};
+const PHAR_FLAG_SIG = 0x00010000;
+const COMP_NONE = 0x00000000, COMP_GZ = 0x00001000, COMP_BZ2 = 0x00002000;
+const MAGIC = new Uint8Array([0x47,0x42,0x4D,0x42]); // GBMB
+const API_VERSION = 0x1110; // 1.1.1
+const DEFAULT_STUB = "<?php __HALT_COMPILER(); ?>\r\n";
+const PERM_MASK = 0x000001FF;
+
+/* ===== LE helpers ===== */
+function r32(d,o){return(d[o]|(d[o+1]<<8)|(d[o+2]<<16)|(d[o+3]<<24))>>>0}
+function r16(d,o){return d[o]|(d[o+1]<<8)}
+function w32(v){return new Uint8Array([v&0xFF,(v>>8)&0xFF,(v>>16)&0xFF,(v>>24)&0xFF])}
+function w16(v){return new Uint8Array([v&0xFF,(v>>8)&0xFF])}
+
+/* ===== CRC32B ===== */
+const crcT=new Uint32Array(256);
+for(let i=0;i<256;i++){let c=i;for(let j=0;j<8;j++)c=c&1?0xEDB88320^(c>>>1):c>>>1;crcT[i]=c}
+function crc32(d){let c=0xFFFFFFFF;for(let i=0;i<d.length;i++)c=crcT[(c^d[i])&0xFF]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+
+/* ===== MD5 (compact) ===== */
+function md5(data){
+const k=[0xd76aa478,0xe8c7b756,0x242070db,0xc1bdceee,0xf57c0faf,0x4787c62a,0xa8304613,0xfd469501,0x698098d8,0x8b44f7af,0xffff5bb1,0x895cd7be,0x6b901122,0xfd987193,0xa679438e,0x49b40821,0xf61e2562,0xc040b340,0x265e5a51,0xe9b6c7aa,0xd62f105d,0x02441453,0xd8a1e681,0xe7d3fbc8,0x21e1cde6,0xc33707d6,0xf4d50d87,0x455a14ed,0xa9e3e905,0xfcefa3f8,0x676f02d9,0x8d2a4c8a,0xfffa3942,0x8771f681,0x6d9d6122,0xfde5380c,0xa4beea44,0x4bdecfa9,0xf6bb4b60,0xbebfbc70,0x289b7ec6,0xeaa127fa,0xd4ef3085,0x04881d05,0xd9d4d039,0xe6db99e5,0x1fa27cf8,0xc4ac5665,0xf4292244,0x432aff97,0xab9423a7,0xfc93a039,0x655b59c3,0x8f0ccc92,0xffeff47d,0x85845dd1,0x6fa87e4f,0xfe2ce6e0,0xa3014314,0x4e0811a1,0xf7537e82,0xbd3af235,0x2ad7d2bb,0xeb86d391];
+const s=[7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+const len=data.length,bitLen=len*8;
+const padLen=len+1+((56-(len+1)%64+64)%64)+8;
+const buf=new Uint8Array(padLen);
+buf.set(data);buf[len]=0x80;
+const dv=new DataView(buf.buffer);
+dv.setUint32(padLen-8,bitLen>>>0,true);
+dv.setUint32(padLen-4,Math.floor(bitLen/0x100000000),true);
+let a0=0x67452301,b0=0xefcdab89,c0=0x98badcfe,d0=0x10325476;
+for(let i=0;i<padLen;i+=64){
+const m=new Uint32Array(16);
+for(let j=0;j<16;j++)m[j]=dv.getUint32(i+j*4,true);
+let a=a0,b=b0,c=c0,d=d0;
+for(let j=0;j<64;j++){
+let f,g;
+if(j<16){f=(b&c)|((~b)&d);g=j}
+else if(j<32){f=(d&b)|((~d)&c);g=(5*j+1)%16}
+else if(j<48){f=b^c^d;g=(3*j+5)%16}
+else{f=c^(b|(~d));g=(7*j)%16}
+f=(f+a+k[j]+m[g])>>>0;
+a=d;d=c;c=b;
+b=(b+((f<<s[j])|(f>>>(32-s[j]))))>>>0;
+}
+a0=(a0+a)>>>0;b0=(b0+b)>>>0;c0=(c0+c)>>>0;d0=(d0+d)>>>0;
+}
+const out=new Uint8Array(16);
+const odv=new DataView(out.buffer);
+odv.setUint32(0,a0,true);odv.setUint32(4,b0,true);odv.setUint32(8,c0,true);odv.setUint32(12,d0,true);
+return out;
+}
+
+/* ===== Hashing ===== */
+async function computeHash(data, sigType){
+if(sigType===SIG_MD5) return md5(data);
+const algo={[SIG_SHA1]:'SHA-1',[SIG_SHA256]:'SHA-256',[SIG_SHA512]:'SHA-512'}[sigType];
+if(!algo) throw new Error('Unknown signature type');
+const buf=await crypto.subtle.digest(algo,data);
+return new Uint8Array(buf);
+}
+
+/* ===== Concat helper ===== */
+function concat(...arrays){
+let len=0;for(const a of arrays)len+=a.length;
+const r=new Uint8Array(len);let off=0;
+for(const a of arrays){r.set(a,off);off+=a.length}
+return r;
+}
+
+/* ===== Text encoder ===== */
+const enc=new TextEncoder();
+const dec=new TextDecoder('latin1');
+
+/* ===== PHAR Parser ===== */
+function findStubEnd(data){
+const search=Math.min(data.length,1048576);
+const text=dec.decode(data.subarray(0,search));
+const halt='__HALT_COMPILER();';
+const idx=text.indexOf(halt);
+if(idx===-1) return -1;
+let p=idx+halt.length;
+while(p<search&&(text[p]===' '||text[p]==='\t'))p++;
+if(p<search-1&&text[p]==='?'&&text[p+1]==='>')p+=2;
+if(p<search&&text[p]==='\r')p++;
+if(p<search&&text[p]==='\n')p++;
+return p;
+}
+
+function parsePhar(data){
+const stubEnd=findStubEnd(data);
+if(stubEnd===-1) throw new Error('Не найден __HALT_COMPILER() — файл не является PHAR');
+const stub=data.subarray(0,stubEnd);
+let pos=stubEnd;
+const manifestLen=r32(data,pos);pos+=4;
+const numFiles=r32(data,pos);pos+=4;
+const apiVer=r16(data,pos);pos+=2;
+const globalFlags=r32(data,pos);pos+=4;
+const aliasLen=r32(data,pos);pos+=4;
+const alias=dec.decode(data.subarray(pos,pos+aliasLen));pos+=aliasLen;
+const metaLen=r32(data,pos);pos+=4;
+const metadata=metaLen>0?data.subarray(pos,pos+metaLen):null;pos+=metaLen;
+
+const files=[];
+for(let i=0;i<numFiles;i++){
+const fnLen=r32(data,pos);pos+=4;
+const fn=dec.decode(data.subarray(pos,pos+fnLen));pos+=fnLen;
+const uncompSize=r32(data,pos);pos+=4;
+const timestamp=r32(data,pos);pos+=4;
+const compSize=r32(data,pos);pos+=4;
+const fileCrc=r32(data,pos);pos+=4;
+const fileFlags=r32(data,pos);pos+=4;
+const fMetaLen=r32(data,pos);pos+=4;
+const fMeta=fMetaLen>0?data.subarray(pos,pos+fMetaLen):null;pos+=fMetaLen;
+files.push({name:fn,uncompSize,timestamp,compSize,crc:fileCrc,flags:fileFlags,metadata:fMeta,dataOffset:0});
+}
+
+// file contents follow manifest
+const contentStart=stubEnd+4+manifestLen;
+let cOff=contentStart;
+for(const f of files){
+f.dataOffset=cOff;
+cOff+=f.compSize;
+}
+
+// extract file data
+for(const f of files){
+let raw=data.subarray(f.dataOffset,f.dataOffset+f.compSize);
+const comp=f.flags&(COMP_GZ|COMP_BZ2);
+if(comp===COMP_GZ){
+try{raw=pako.inflateRaw(raw)}catch(e){
+try{raw=pako.inflate(raw)}catch(e2){throw new Error('Ошибка распаковки GZ для '+f.name)}}
+}else if(comp===COMP_BZ2){
+throw new Error('BZ2 сжатие не поддерживается в браузере');
+}
+f.data=raw;
+}
+
+// detect signature
+let sigType=0;
+if(globalFlags&PHAR_FLAG_SIG){
+const end=data.subarray(data.length-4);
+if(end[0]===0x47&&end[1]===0x42&&end[2]===0x4D&&end[3]===0x42){
+sigType=r32(data,data.length-8);
+}
+}
+
+return{stub,alias,metadata,files,globalFlags,apiVer,sigType,numFiles};
+}
+
+/* ===== PHAR Writer ===== */
+async function buildPhar(files, opts={}){
+const sigType=opts.sigType??SIG_SHA1;
+const compress=opts.compress??false;
+const stubBytes=opts.stub??enc.encode(DEFAULT_STUB);
+const alias=opts.alias||'';
+
+const progress=opts.onProgress||(()=>{});
+progress(0,'Подготовка файлов...');
+
+// prepare file entries
+const entries=[];
+const total=files.length;
+for(let i=0;i<total;i++){
+const f=files[i];
+const nameBytes=enc.encode(f.name);
+const rawData=f.data instanceof Uint8Array?f.data:new Uint8Array(f.data);
+const crcVal=crc32(rawData);
+let compData=rawData;
+let flags=(f.flags??0o644)&PERM_MASK;
+if(compress&&rawData.length>0){
+try{
+compData=pako.deflateRaw(rawData);
+flags|=COMP_GZ;
+}catch(e){compData=rawData}
+}
+entries.push({nameBytes,rawData,compData,crc:crcVal,flags,timestamp:f.timestamp||Math.floor(Date.now()/1000),metadata:f.metadata||null});
+progress((i+1)/total*0.3,'Обработка файлов...');
+}
+
+// build manifest
+const parts=[];
+// num files
+parts.push(w32(entries.length));
+// api version
+parts.push(w16(API_VERSION));
+// global flags
+let gFlags=0;
+if(sigType>0)gFlags|=PHAR_FLAG_SIG;
+if(compress)gFlags|=COMP_GZ;
+parts.push(w32(gFlags));
+// alias
+const aliasBytes=enc.encode(alias);
+parts.push(w32(aliasBytes.length));
+if(aliasBytes.length)parts.push(aliasBytes);
+// metadata (none)
+parts.push(w32(0));
+
+// file entries
+for(const e of entries){
+parts.push(w32(e.nameBytes.length));
+parts.push(e.nameBytes);
+parts.push(w32(e.rawData.length));
+parts.push(w32(e.timestamp));
+parts.push(w32(e.compData.length));
+parts.push(w32(e.crc));
+parts.push(w32(e.flags));
+const metaLen=e.metadata?e.metadata.length:0;
+parts.push(w32(metaLen));
+if(metaLen)parts.push(e.metadata);
+}
+
+const manifestBody=concat(...parts);
+const manifestLenBytes=w32(manifestBody.length);
+
+progress(0.5,'Сборка архива...');
+
+// concat all file content
+const contentParts=entries.map(e=>e.compData);
+const fileContent=concat(...contentParts);
+
+// build pre-signature data
+const preSignature=concat(stubBytes,manifestLenBytes,manifestBody,fileContent);
+
+progress(0.7,'Создание подписи...');
+
+// signature
+let result;
+if(sigType>0){
+const hash=await computeHash(preSignature,sigType);
+const sigFlags=w32(sigType);
+result=concat(preSignature,hash,sigFlags,MAGIC);
+}else{
+result=preSignature;
+}
+
+progress(1,'Готово!');
+return result;
+}
+
+/* ===== ZIP ↔ PHAR conversion ===== */
+async function pharToZip(data, onProgress){
+onProgress(0.1,'Чтение PHAR...');
+const phar=parsePhar(data);
+onProgress(0.4,'Создание ZIP...');
+const zip=new JSZip();
+for(const f of phar.files){
+zip.file(f.name,f.data,{date:new Date(f.timestamp*1000)});
+}
+onProgress(0.7,'Сжатие ZIP...');
+const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE',compressionOptions:{level:6}},meta=>{
+onProgress(0.7+meta.percent/100*0.3,'Сжатие ZIP... '+Math.round(meta.percent)+'%');
+});
+return{blob,fileName:null,phar};
+}
+
+async function zipToPhar(data, opts, onProgress){
+onProgress(0.1,'Чтение ZIP...');
+const zip=await JSZip.loadAsync(data);
+const files=[];
+const entries=Object.keys(zip.files).filter(n=>!zip.files[n].dir);
+const total=entries.length;
+for(let i=0;i<total;i++){
+const name=entries[i];
+const f=zip.files[name];
+const content=await f.async('uint8array');
+files.push({name,data:content,timestamp:f.date?Math.floor(f.date.getTime()/1000):Math.floor(Date.now()/1000),flags:0o644});
+onProgress(0.1+(i+1)/total*0.3,'Извлечение файлов...');
+}
+const pharData=await buildPhar(files,{
+sigType:opts.sigType,
+compress:opts.compress,
+onProgress:(p,t)=>onProgress(0.4+p*0.6,t)
+});
+return{blob:new Blob([pharData],{type:'application/octet-stream'}),files};
+}
+
+async function repackPhar(data, opts, onProgress){
+onProgress(0.1,'Чтение PHAR...');
+const phar=parsePhar(data);
+const files=phar.files.map(f=>({name:f.name,data:f.data,timestamp:f.timestamp,flags:f.flags&PERM_MASK||0o644,metadata:f.metadata}));
+const pharData=await buildPhar(files,{
+sigType:opts.sigType,
+compress:opts.compress,
+stub:opts.keepStub?phar.stub:undefined,
+alias:phar.alias,
+onProgress:(p,t)=>onProgress(0.1+p*0.9,t)
+});
+return{blob:new Blob([pharData],{type:'application/octet-stream'}),phar};
+}
+
+/* ===== Format detection ===== */
+function detectFormat(data, name){
+// Check PHAR
+if(findStubEnd(data)!==-1) return 'phar';
+// Check ZIP (PK magic)
+if(data.length>=4&&data[0]===0x50&&data[1]===0x4B&&(data[2]===0x03||data[2]===0x05)) return 'zip';
+// Check by extension
+const ext=name.toLowerCase().split('.').pop();
+if(ext==='phar') return 'phar';
+if(ext==='zip') return 'zip';
+return null;
+}
+
+function formatSize(bytes){
+if(bytes<1024) return bytes+' B';
+if(bytes<1048576) return(bytes/1024).toFixed(1)+' KB';
+return(bytes/1048576).toFixed(1)+' MB';
+}
+
+/* ===== UI ===== */
+const $=id=>document.getElementById(id);
+const dropzone=$('dropzone');
+const fileInput=$('fileInput');
+const fileInfo=$('fileInfo');
+const fileName=$('fileName');
+const fileMeta=$('fileMeta');
+const options=$('options');
+const convertBtn=$('convertBtn');
+const downloadBtn=$('downloadBtn');
+const progressWrap=$('progressWrap');
+const progressFill=$('progressFill');
+const progressText=$('progressText');
+const status=$('status');
+const sigType=$('sigType');
+const compressEl=$('compress');
+const stubGroup=$('stubGroup');
+const converter=$('converter');
+
+let currentFile=null;
+let currentFormat=null;
+let resultBlob=null;
+let resultName=null;
+
+function resetUI(){
+fileInfo.style.display='none';
+options.style.display='none';
+convertBtn.disabled=true;
+downloadBtn.style.display='none';
+progressWrap.style.display='none';
+status.className='status';
+status.style.display='none';
+status.textContent='';
+stubGroup.style.display='none';
+converter.classList.remove('converting');
+resultBlob=null;resultName=null;
+}
+
+function showError(msg){
+status.className='status error';
+status.textContent=msg;
+status.style.display='block';
+}
+
+function showSuccess(msg){
+status.className='status success';
+status.textContent=msg;
+status.style.display='block';
+}
+
+function setProgress(pct, text){
+progressWrap.style.display='block';
+progressFill.style.width=Math.round(pct*100)+'%';
+progressText.textContent=text||'';
+}
+
+function handleFile(file){
+resetUI();
+if(!file){showError('Файл не выбран');return}
+if(file.size>200*1048576){showError('Файл слишком большой (макс. 200 МБ)');return}
+
+const reader=new FileReader();
+reader.onload=function(){
+const data=new Uint8Array(reader.result);
+currentFile={data,name:file.name,size:file.size};
+const fmt=detectFormat(data,file.name);
+if(!fmt){showError('Неизвестный формат. Поддерживаются .phar и .zip файлы.');return}
+currentFormat=fmt;
+
+fileName.textContent=file.name;
+let metaText=formatSize(file.size);
+
+if(fmt==='phar'){
+try{
+const phar=parsePhar(data);
+metaText+=` • PHAR • ${phar.numFiles} файлов`;
+if(phar.sigType)metaText+=` • подпись: ${({1:'MD5',2:'SHA1',3:'SHA256',4:'SHA512'})[phar.sigType]||'?'}`;
+stubGroup.style.display='block';
+}catch(e){metaText+=' • PHAR (ошибка чтения: '+e.message+')'}
+convertBtn.textContent='Конвертировать в ZIP';
+}else{
+metaText+=' • ZIP';
+convertBtn.textContent='Конвертировать в PHAR';
+}
+
+fileMeta.textContent=metaText;
+fileInfo.style.display='block';
+options.style.display='block';
+convertBtn.disabled=false;
+};
+reader.onerror=()=>showError('Ошибка чтения файла');
+reader.readAsArrayBuffer(file);
+}
+
+// Drag & drop
+['dragenter','dragover'].forEach(e=>dropzone.addEventListener(e,ev=>{ev.preventDefault();ev.stopPropagation();dropzone.classList.add('dragover')}));
+['dragleave','drop'].forEach(e=>dropzone.addEventListener(e,ev=>{ev.preventDefault();ev.stopPropagation();dropzone.classList.remove('dragover')}));
+dropzone.addEventListener('drop',ev=>{const f=ev.dataTransfer.files;if(f.length)handleFile(f[0])});
+fileInput.addEventListener('change',()=>{if(fileInput.files.length)handleFile(fileInput.files[0])});
+
+// Convert
+convertBtn.addEventListener('click',async()=>{
+if(!currentFile)return;
+convertBtn.disabled=true;
+downloadBtn.style.display='none';
+status.style.display='none';
+converter.classList.add('converting');
+
+const opts={
+sigType:parseInt(sigType.value),
+compress:compressEl.checked,
+keepStub:$('stubType')?.value==='custom'
+};
+
+try{
+if(currentFormat==='phar'){
+// PHAR → ZIP
+setProgress(0,'Начинаю конвертацию...');
+const result=await pharToZip(currentFile.data,(p,t)=>setProgress(p,t));
+const baseName=currentFile.name.replace(/\.phar$/i,'');
+resultName=baseName+'.zip';
+resultBlob=result.blob;
+showSuccess(`Конвертировано! ${result.phar.numFiles} файлов извлечено`);
+}else{
+// ZIP → PHAR
+setProgress(0,'Начинаю конвертацию...');
+const result=await zipToPhar(currentFile.data,opts,(p,t)=>setProgress(p,t));
+const baseName=currentFile.name.replace(/\.zip$/i,'');
+resultName=baseName+'.phar';
+resultBlob=result.blob;
+showSuccess(`Конвертировано! ${result.files.length} файлов упаковано`);
+}
+downloadBtn.style.display='block';
+progressWrap.style.display='none';
+}catch(e){
+progressWrap.style.display='none';
+showError('Ошибка: '+e.message);
+console.error(e);
+}finally{
+convertBtn.disabled=false;
+converter.classList.remove('converting');
+}
+});
+
+// Download
+downloadBtn.addEventListener('click',()=>{
+if(!resultBlob||!resultName)return;
+const url=URL.createObjectURL(resultBlob);
+const a=document.createElement('a');
+a.href=url;a.download=resultName;
+document.body.appendChild(a);a.click();
+setTimeout(()=>{URL.revokeObjectURL(url);a.remove()},1000);
+});
+
+// Service worker
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
